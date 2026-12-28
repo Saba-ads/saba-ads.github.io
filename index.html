@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Сабинский район — Доска объявлений | Богатые Сабы, Шемордан</title>
+  <meta name="description" content="Современная доска объявлений Сабинского района Республики Татарстан. Купля-продажа товаров, услуги, недвижимость, авто и работа в Богатых Сабах, Шемордане и селах района.">
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-soft: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --danger-soft: #fee2e2;
+      --radius: 16px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #059669, #047857);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border: 1px solid var(--primary-border);
+    }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: #b91c1c;
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+    /* Информационная строка от модератора */
+    .admin-notice-bar {
+      background: linear-gradient(90deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 14px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .admin-notice-bar span {
+      color: #34d399;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* Шапка сайта */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .fav-header-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.15s;
+    }
+
+    .fav-header-btn.active {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+
+    .user-pill:hover {
+      background: #f1f5f9;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notif-badge {
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulseBadge 2s infinite;
+    }
+
+    @keyframes pulseBadge {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    /* Приветственный баннер */
+    .hero-strip {
+      background: linear-gradient(125deg, #064e3b 0%, #047857 52%, #10b981 100%);
+      color: #fff;
+      padding: 16px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-strip::after {
+      content: '';
+      position: absolute;
+      right: -35px;
+      top: -35px;
+      width: 170px;
+      height: 170px;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 2px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: #d1fae5;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    /* Поиск и фильтры */
+    .controls-section {
+      padding: 14px 0 6px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1 1 220px;
+    }
+
+    .search-input-wrap input {
+      width: 100%;
+      padding: 10px 34px 10px 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input-wrap input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-search-btn.visible {
+      display: flex;
+    }
+
+    .filter-select {
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow-xs);
+      flex: 1 1 130px;
+    }
+
+    .categories-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .categories-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      padding: 7px 13px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .cat-chip.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
+    }
+    /* Основная лента */
+    main {
+      flex: 1;
+      padding: 8px 0 42px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .ads-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      background: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .ads-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    @media (min-width: 680px) {
+      .ads-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+    }
+
+    @media (min-width: 980px) {
+      .ads-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Скелетон-заглушки (показываются только при самом первом визите, пока нет кэша) */
+    .skeleton-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .skeleton-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite linear;
+    }
+
+    .skeleton-line {
+      height: 13px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite linear;
+      margin-bottom: 8px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Карточка товара */
+    .ad-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+    }
+
+    .ad-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ad-card.pinned-top {
+      border: 2px solid var(--gold);
+      background: linear-gradient(to bottom, #fffbeb 0%, #ffffff 36%);
+    }
+
+    .ad-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .ad-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .ad-card:hover .ad-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .ad-cat-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .ad-top-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35);
+    }
+
+    .ad-bargain-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(5, 150, 105, 0.92);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .fav-card-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      z-index: 2;
+    }
+
+    .ad-body {
+      padding: 10px 11px 11px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .ad-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .ad-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #1e293b;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 8px;
+      flex: 1;
+    }
+
+    .ad-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 6px;
+    }
+
+    .ad-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 16px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    /* Статусы */
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 7px;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .status-approved {
+      background: #d1fae5;
+      color: #047857;
+    }
+
+    .status-banned {
+      background: var(--danger-soft);
+      color: #b91c1c;
+    }
+
+    /* Модальные окна */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-header h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 15px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* Формы */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Предпросмотр загружаемого фото со сбросом */
+    .photo-preview-wrap {
+      position: relative;
+      margin-top: 6px;
+    }
+
+    .photo-preview-wrap img {
+      width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    .remove-photo-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .tabs-bar.four-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 460px) {
+      .tabs-bar.four-cols {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tab-item {
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    .tab-item.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Просмотр товара */
+    .detail-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #f1f5f9;
+    }
+
+    .detail-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-price {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--primary-hover);
+    }
+
+    .detail-desc {
+      font-size: 14px;
+      color: #334155;
+      white-space: pre-line;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    .seller-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      gap: 10px;
+      background: #fff;
+      flex-wrap: wrap;
+    }
+
+    /* Встроенный чат */
+    .chat-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 205px;
+      overflow-y: auto;
+    }
+
+    .chat-msg {
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 13px;
+      max-width: 85%;
+    }
+
+    .chat-msg.in {
+      background: #fff;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .chat-msg.out {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #064e3b;
+      align-self: flex-end;
+    }
+
+    .chat-msg small {
+      display: block;
+      font-size: 10px;
+      opacity: 0.7;
+      margin-bottom: 2px;
+    }
+
+    /* Карточки в кабинете и админке */
+    .list-card {
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .list-card.unread {
+      border-left: 4px solid var(--danger);
+      background: #fef2f2;
+    }
+
+    .admin-card-top {
+      display: flex;
+      gap: 10px;
+    }
+
+    .admin-card-top img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #f1f5f9;
+    }
+
+    .admin-actions-wrap {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    /* Кнопка Наверх */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--text);
+      color: #fff;
+      border: none;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+    }
+
+    .scroll-top-btn.visible {
+      display: flex;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 2000;
+      opacity: 0;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      max-width: 92%;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Подвал со скрытой звездочкой */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .admin-trigger {
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 6px;
+      font-size: 14px;
+    }
+
+    .admin-trigger:hover {
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Важное объявление от модератора (показывается, если задано в админке) -->
+  <div id="globalNoticeBar" class="admin-notice-bar hidden">
+    <span>📢 Объявление:</span><strong id="globalNoticeText"></strong>
+  </div>
+
+  <!-- Шапка -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand" onclick="resetFilters()">
+        <div class="brand-logo">СР</div>
+        <div class="brand-text">
+          <h1>Сабинский район</h1>
+          <span>Объявления • Сабы, Шемордан и села</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="favFilterBtn" class="fav-header-btn" title="Избранные объявления" onclick="toggleFavFilter()">🤍</button>
+        <button id="authHeaderBtn" class="btn btn-secondary" onclick="openAuthModal()">Войти</button>
+        <div id="userProfilePill" class="user-pill hidden" onclick="openCabinetModal()">
+          <span class="user-avatar" id="headerUserAvatar">У</span>
+          <span id="headerUserName">Профиль</span>
+          <span id="headerNotifBadge" class="notif-badge hidden">0</span>
+        </div>
+        <button class="btn btn-primary" onclick="handleCreateClick()">+ Подать</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Приветственный баннер -->
+  <section class="hero-strip">
+    <div class="container hero-content">
+      <div>
+        <div class="hero-title">Доска объявлений Сабинского района</div>
+        <div class="hero-sub">Покупайте, продавайте и находите услуги рядом с домом — бесплатно и без посредников</div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong id="heroTotalAds">0</strong>
+          <span>объявлений</span>
+        </div>
+        <div class="stat-box">
+          <strong>24/7</strong>
+          <span>онлайн-чат</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Поиск, фильтры и категории -->
+  <section class="controls-section">
+    <div class="container">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Поиск по названию или описанию..." oninput="onSearchInput()">
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" onclick="clearSearchInput()">×</button>
+        </div>
+
+        <select id="villageFilter" class="filter-select" onchange="renderAds()">
+          <option value="all">📍 Весь район</option>
+          <option value="Богатые Сабы">Богатые Сабы</option>
+          <option value="Шемордан">Шемордан</option>
+          <option value="Лесхоз">Лесхоз</option>
+          <option value="Сатышево">Сатышево</option>
+          <option value="Евлаштау">Евлаштау</option>
+          <option value="Тимершик">Тимершик</option>
+          <option value="Кильдебяк">Кильдебяк</option>
+          <option value="Измя">Измя</option>
+          <option value="Большие Нырты">Большие Нырты</option>
+          <option value="Другое село">Другое село</option>
+        </select>
+
+        <select id="sortFilter" class="filter-select" onchange="renderAds()">
+          <option value="newest">🕒 Сначала новые</option>
+          <option value="cheap">📉 Сначала дешевле</option>
+          <option value="expensive">📈 Сначала дороже</option>
+          <option value="popular">🔥 Популярные</option>
+        </select>
+      </div>
+
+      <div class="categories-scroll" id="categoriesBar">
+        <button class="cat-chip active" data-cat="all" onclick="selectCategory(this)">Все</button>
+        <button class="cat-chip" data-cat="Транспорт" onclick="selectCategory(this)">🚗 Транспорт</button>
+        <button class="cat-chip" data-cat="Недвижимость" onclick="selectCategory(this)">🏠 Недвижимость</button>
+        <button class="cat-chip" data-cat="Услуги" onclick="selectCategory(this)">🛠 Услуги</button>
+        <button class="cat-chip" data-cat="Электроника" onclick="selectCategory(this)">📱 Электроника</button>
+        <button class="cat-chip" data-cat="Дом и сад" onclick="selectCategory(this)">🌱 Дом и сад</button>
+        <button class="cat-chip" data-cat="Личные вещи" onclick="selectCategory(this)">👕 Личные вещи</button>
+        <button class="cat-chip" data-cat="Животные и ЛПХ" onclick="selectCategory(this)">🐄 Животные и ЛПХ</button>
+        <button class="cat-chip" data-cat="Работа" onclick="selectCategory(this)">💼 Работа</button>
+        <button class="cat-chip" data-cat="Отдам даром" onclick="selectCategory(this)">🎁 Отдам даром</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Лента объявлений -->
+  <main>
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="feedHeading">Актуальные объявления</h2>
+        <span class="ads-count" id="adsCountLabel">Обновление...</span>
+      </div>
+      <div class="ads-grid" id="adsGrid"></div>
+    </div>
+  </main>
+
+  <!-- Кнопка Наверх -->
+  <button id="scrollTopBtn" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Наверх">↑</button>
+
+  <!-- Подвал со скрытой звездочкой админа -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Сабинский район — Объявления. Все права защищены <span class="admin-trigger" onclick="openAdminLoginModal()">*</span></p>
+    </div>
+  </footer>
+  <!-- Модальное окно: Вход / Регистрация -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Вход на сайт</h3>
+        <button class="close-btn" onclick="closeModal('authModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 12.5px; color: var(--text-muted);">Зарегистрируйтесь за 15 секунд, чтобы подавать объявления, общаться с продавцами и получать уведомления.</p>
+        <div class="tabs-bar">
+          <div class="tab-item active" id="tabLogin" onclick="switchAuthMode('login')">Вход</div>
+          <div class="tab-item" id="tabRegister" onclick="switchAuthMode('register')">Регистрация</div>
+        </div>
+
+        <form id="authForm" onsubmit="submitAuth(event)" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="form-group hidden" id="regNameGroup">
+            <label>Ваше имя *</label>
+            <input type="text" id="authName" class="form-control" placeholder="Например: Айрат">
+          </div>
+          <div class="form-group">
+            <label>Логин (латиницей или цифры) *</label>
+            <input type="text" id="authLogin" class="form-control" placeholder="Например: airat_saby" required>
+          </div>
+          <div class="form-group">
+            <label>Пароль *</label>
+            <input type="password" id="authPassword" class="form-control" placeholder="Минимум 4 символа" required>
+          </div>
+          <button type="submit" class="btn btn-primary" id="authSubmitBtn" style="width:100%; padding:11px;">Войти</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Подать объявление -->
+  <div class="modal-overlay" id="createModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Разместить объявление</h3>
+        <button class="close-btn" onclick="closeModal('createModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="createAdForm" onsubmit="submitNewAd(event)" style="display:flex; flex-direction:column; gap:11px;">
+          <div class="form-group">
+            <label>Название товара или услуги *</label>
+            <input type="text" id="adTitle" class="form-control" placeholder="Например: Зимняя резина R16 или Ремонт кровли" required maxlength="85">
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label>Категория *</label>
+              <select id="adCategory" class="form-control" required>
+                <option value="Транспорт">Транспорт</option>
+                <option value="Недвижимость">Недвижимость</option>
+                <option value="Услуги">Услуги</option>
+                <option value="Электроника">Электроника</option>
+                <option value="Дом и сад">Дом и сад</option>
+                <option value="Личные вещи">Личные вещи</option>
+                <option value="Животные и ЛПХ">Животные и ЛПХ</option>
+                <option value="Работа">Работа</option>
+                <option value="Отдам даром">Отдам даром</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Населенный пункт *</label>
+              <select id="adVillage" class="form-control" required>
+                <option value="Богатые Сабы">Богатые Сабы</option>
+                <option value="Шемордан">Шемордан</option>
+                <option value="Лесхоз">Лесхоз</option>
+                <option value="Сатышево">Сатышево</option>
+                <option value="Евлаштау">Евлаштау</option>
+                <option value="Тимершик">Тимершик</option>
+                <option value="Кильдебяк">Кильдебяк</option>
+                <option value="Измя">Измя</option>
+                <option value="Большие Нырты">Большие Нырты</option>
+                <option value="Другое село">Другое село</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Цена (в рублях, оставьте 0 если договорная)</label>
+            <input type="number" id="adPrice" class="form-control" placeholder="Например: 2500" min="0">
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="adBargain">
+            <span>Торг уместен</span>
+          </label>
+
+          <div class="form-group">
+            <label>Главное фото товара *</label>
+            <input type="file" id="adPhotoInput" class="form-control" accept="image/*" required onchange="previewCompressedPhoto(event)">
+            <div id="adPhotoPreviewWrap" class="photo-preview-wrap hidden">
+              <img id="adPhotoPreview" alt="Предпросмотр">
+              <button type="button" class="remove-photo-btn" onclick="clearSelectedPhoto()" title="Удалить фото">×</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Описание товара или услуги (можно указать телефон/WhatsApp) *</label>
+            <textarea id="adDescription" class="form-control" placeholder="Укажите состояние, размеры, условия доставки или номер для связи..." required maxlength="1200"></textarea>
+          </div>
+
+          <button type="submit" id="submitAdBtn" class="btn btn-primary" style="width:100%; padding:12px;">Отправить на модерацию</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Карточка товара и чат с автором -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="detailCategoryTitle">Объявление</h3>
+        <button class="close-btn" onclick="closeModal('detailModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <img id="detailImg" class="detail-img" src="" alt="Фото товара">
+        <div>
+          <div class="detail-price-row">
+            <div class="detail-price" id="detailPrice"></div>
+            <span id="detailBargainTag" class="status-pill status-approved hidden">Торг уместен</span>
+          </div>
+          <h2 id="detailTitle" style="font-size:18px; margin-top:4px;"></h2>
+          <p id="detailMeta" style="font-size:12px; color:var(--text-muted); margin-top:4px;"></p>
+        </div>
+
+        <div class="detail-desc" id="detailDesc"></div>
+
+        <div class="seller-card">
+          <div>
+            <div style="font-size:11.5px; color:var(--text-muted);">Продавец</div>
+            <div style="font-weight:700; font-size:14px;" id="detailSellerName"></div>
+            <div style="font-size:12px; color:var(--primary-hover); font-weight:600;">Связь через чат на сайте</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="detailFavBtn" class="btn btn-secondary btn-sm" onclick="toggleDetailFav()">🤍 В избранное</button>
+            <button id="interestBtn" class="btn btn-soft btn-sm" onclick="markInterest()">❤️ Интересует</button>
+          </div>
+        </div>
+
+        <!-- Встроенный чат -->
+        <div id="chatSection" style="display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--border); padding-top:10px;">
+          <div style="font-size:13px; font-weight:700;">Написать автору объявления</div>
+          <div class="chat-box" id="chatMessagesBox">
+            <div style="font-size:12px; color:var(--text-muted); text-align:center;">Сообщений пока нет. Задайте вопрос продавцу!</div>
+          </div>
+          <form onsubmit="sendChatMessage(event)" style="display:flex; gap:6px;">
+            <input type="text" id="chatInput" class="form-control" placeholder="Здравствуйте! Еще актуально?" required>
+            <button type="submit" class="btn btn-primary">Отправить</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Модальное окно: Личный кабинет (Уведомления + Мои объявления) -->
+  <div class="modal-overlay" id="cabinetModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Личный кабинет</h3>
+        <button class="close-btn" onclick="closeModal('cabinetModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border:1px solid var(--border); padding:11px 13px; border-radius:13px;">
+          <div>
+            <div style="font-weight:700; font-size:14px;" id="cabinetUserName"></div>
+            <div style="font-size:12px; color:var(--text-muted);" id="cabinetUserLogin"></div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="logoutUser()">Выйти</button>
+        </div>
+
+        <div class="tabs-bar">
+          <div class="tab-item active" id="cabTabNotif" onclick="switchCabinetTab('notif')">Уведомления (<span id="cabNotifCount">0</span>)</div>
+          <div class="tab-item" id="cabTabMyAds" onclick="switchCabinetTab('myads')">Мои объявления (<span id="cabMyAdsCount">0</span>)</div>
+        </div>
+
+        <div id="cabNotifSection" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div id="cabMyAdsSection" class="hidden" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Вход для админа -->
+  <div class="modal-overlay" id="adminLoginModal">
+    <div class="modal-box" style="max-width:360px;">
+      <div class="modal-header">
+        <h3>Панель модератора</h3>
+        <button class="close-btn" onclick="closeModal('adminLoginModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="submitAdminLogin(event)" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="form-group">
+            <label>Пароль администратора</label>
+            <input type="password" id="adminPasswordInput" class="form-control" placeholder="Введите пароль" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Расширенная панель модератора -->
+  <div class="modal-overlay" id="adminPanelModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Управление сайтом</h3>
+        <button class="close-btn" onclick="closeModal('adminPanelModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs-bar four-cols">
+          <div class="tab-item active" id="adminTabPending" onclick="switchAdminTab('pending')">Проверка (<span id="pendingCountSpan">0</span>)</div>
+          <div class="tab-item" id="adminTabApproved" onclick="switchAdminTab('approved')">Активные (<span id="approvedCountSpan">0</span>)</div>
+          <div class="tab-item" id="adminTabUsers" onclick="switchAdminTab('users')">Люди (<span id="usersCountSpan">0</span>)</div>
+          <div class="tab-item" id="adminTabSettings" onclick="switchAdminTab('settings')">Инфо</div>
+        </div>
+
+        <!-- Списки объявлений / пользователей -->
+        <div id="adminAdsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+        <!-- Вкладка настроек (важная плашка в шапке) -->
+        <div id="adminSettingsSection" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="list-card">
+            <div style="font-weight:700; font-size:13.5px;">📢 Важная строка в шапке сайта</div>
+            <p style="font-size:12px; color:var(--text-muted);">Текст появится на темной плашке в самом верху сайта для всех посетителей. Оставьте пустым, чтобы скрыть.</p>
+            <input type="text" id="adminGlobalNoticeInput" class="form-control" placeholder="Например: Уважаемые жители! Остерегайтесь мошенников...">
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="saveGlobalNotice()">Сохранить плашку</button>
+              <button class="btn btn-secondary btn-sm" onclick="clearGlobalNotice()">Убрать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Редактирование объявления модератором -->
+  <div class="modal-overlay" id="adminEditModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <h3>Редактировать объявление</h3>
+        <button class="close-btn" onclick="closeModal('adminEditModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="saveAdminAdEdit(event)" style="display:flex; flex-direction:column; gap:10px;">
+          <input type="hidden" id="editAdId">
+          <div class="form-group">
+            <label>Название</label>
+            <input type="text" id="editAdTitle" class="form-control" required>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group">
+              <label>Категория</label>
+              <select id="editAdCategory" class="form-control">
+                <option value="Транспорт">Транспорт</option>
+                <option value="Недвижимость">Недвижимость</option>
+                <option value="Услуги">Услуги</option>
+                <option value="Электроника">Электроника</option>
+                <option value="Дом и сад">Дом и сад</option>
+                <option value="Личные вещи">Личные вещи</option>
+                <option value="Животные и ЛПХ">Животные и ЛПХ</option>
+                <option value="Работа">Работа</option>
+                <option value="Отдам даром">Отдам даром</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Цена (₽)</label>
+              <input type="number" id="editAdPrice" class="form-control" min="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Описание</label>
+            <textarea id="editAdDesc" class="form-control" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div id="toast" class="toast"></div>
+  <!-- Firebase SDK -->
+  <script>
+    (function() {
+      const host = "https://www.gstatic." + "com/firebasejs/10.12.2/";
+      document.write('<scr' + 'ipt src="' + host + 'firebase-app-compat.js"></scr' + 'ipt>');
+      document.write('<scr' + 'ipt src="' + host + 'firebase-database-compat.js"></scr' + 'ipt>');
+    })();
+  </script>
+  <script>
+    // === КОНФИГУРАЦИЯ FIREBASE (Проект saba-ads-fdd52) ===
+    const firebaseConfig = {
+      apiKey: "AIzaSyAwcsPKpd124Sl1z0_6FPXE4SuN-zUdG6c",
+      authDomain: "saba-ads-fdd52." + "firebaseapp.com",
+      databaseURL: "https://saba-ads-fdd52-default-rtdb.europe-west1." + "firebasedatabase.app",
+      projectId: "saba-ads-fdd52",
+      storageBucket: "saba-ads-fdd52.firebasestorage.app",
+      messagingSenderId: "412753603764",
+      appId: "1:412753603764:web:4f942c2b9d0adbac597be1"
+    };
+
+    let db = null;
+    try {
+      if (typeof firebase !== "undefined") {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.database();
+      }
+    } catch (err) {
+      console.error("Ошибка инициализации Firebase:", err);
+    }
+
+    // Ключ локального кэша для мгновенной загрузки
+    const ADS_CACHE_KEY = 'saba_ads_cache_v1';
+
+    // Состояние приложения
+    let currentUser = null;
+    let isAdmin = false;
+    let authMode = 'login';
+    let allAds = {};
+    let allUsers = {};
+    let isInitialLoadDone = false;
+    let selectedCategory = 'all';
+    let showOnlyFavs = false;
+    let favoriteIds = JSON.parse(localStorage.getItem('saba_favs_v1') || '[]');
+    let activeAdId = null;
+    let compressedPhotoBase64 = '';
+    let adminTab = 'pending';
+    let userNotifications = [];
+
+    // Кнопка «Наверх» при прокрутке
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollTopBtn');
+      if (btn) btn.classList.toggle('visible', window.scrollY > 360);
+    });
+
+    // Хеширование пароля (SHA-256)
+    async function hashPassword(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Уведомления (Toast)
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    // Модальные окна
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // Сессия пользователя
+    function initUserSession() {
+      const saved = localStorage.getItem('saba_user_v2');
+      if (saved) {
+        try {
+          currentUser = JSON.parse(saved);
+          updateHeaderUI();
+          listenUserNotifications();
+          checkCurrentUserBan();
+        } catch (e) {
+          localStorage.removeItem('saba_user_v2');
+        }
+      }
+    }
+
+    function checkCurrentUserBan() {
+      if (!currentUser || !db) return;
+      db.ref('users/' + currentUser.login + '/banned').on('value', (snap) => {
+        if (snap.val() === true) {
+          currentUser.banned = true;
+          localStorage.setItem('saba_user_v2', JSON.stringify(currentUser));
+        } else if (currentUser) {
+          currentUser.banned = false;
+        }
+      });
+    }
+
+    function updateHeaderUI() {
+      const authBtn = document.getElementById('authHeaderBtn');
+      const pill = document.getElementById('userProfilePill');
+      const nameSpan = document.getElementById('headerUserName');
+      const avatarSpan = document.getElementById('headerUserAvatar');
+
+      if (currentUser) {
+        authBtn.classList.add('hidden');
+        pill.classList.remove('hidden');
+        nameSpan.textContent = currentUser.name;
+        avatarSpan.textContent = (currentUser.name || 'У').charAt(0).toUpperCase();
+      } else {
+        authBtn.classList.remove('hidden');
+        pill.classList.add('hidden');
+      }
+    }
+
+    // Окно авторизации
+    function openAuthModal(defaultMode = 'login') {
+      switchAuthMode(defaultMode);
+      openModal('authModal');
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('tabLogin').classList.toggle('active', !isReg);
+      document.getElementById('tabRegister').classList.toggle('active', isReg);
+      document.getElementById('regNameGroup').classList.toggle('hidden', !isReg);
+      document.getElementById('authModalTitle').textContent = isReg ? 'Регистрация на сайте' : 'Вход на сайт';
+      document.getElementById('authSubmitBtn').textContent = isReg ? 'Создать аккаунт' : 'Войти';
+      document.getElementById('authName').required = isReg;
+    }
+    // Регистрация и вход (только Имя, Логин и Пароль)
+    async function submitAuth(e) {
+      e.preventDefault();
+      if (!db) {
+        showToast('Нет подключения к базе данных');
+        return;
+      }
+
+      const rawLogin = document.getElementById('authLogin').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+      const password = document.getElementById('authPassword').value;
+
+      if (rawLogin.length < 3) {
+        showToast('Логин: минимум 3 латинские буквы или цифры');
+        return;
+      }
+      if (password.length < 4) {
+        showToast('Пароль должен быть не короче 4 символов');
+        return;
+      }
+
+      try {
+        const passHash = await hashPassword(password);
+        const userRef = db.ref('users/' + rawLogin);
+
+        if (authMode === 'register') {
+          const name = document.getElementById('authName').value.trim();
+          if (!name) {
+            showToast('Укажите ваше имя');
+            return;
+          }
+
+          const snap = await userRef.once('value');
+          if (snap.exists()) {
+            showToast('Этот логин уже занят. Выберите другой или войдите.');
+            return;
+          }
+
+          const userData = {
+            login: rawLogin,
+            name: name,
+            passHash: passHash,
+            banned: false,
+            createdAt: Date.now()
+          };
+
+          await userRef.set(userData);
+          currentUser = { login: userData.login, name: userData.name, banned: false };
+          localStorage.setItem('saba_user_v2', JSON.stringify(currentUser));
+          updateHeaderUI();
+          listenUserNotifications();
+          checkCurrentUserBan();
+          closeModal('authModal');
+          showToast('Добро пожаловать, ' + currentUser.name + '!');
+        } else {
+          const snap = await userRef.once('value');
+          if (!snap.exists()) {
+            showToast('Пользователь не найден. Переключитесь на «Регистрация».');
+            return;
+          }
+          const data = snap.val();
+          if (data.passHash !== passHash) {
+            showToast('Неверный пароль!');
+            return;
+          }
+          if (data.banned) {
+            showToast('Ваш аккаунт заблокирован модератором');
+            return;
+          }
+
+          currentUser = { login: data.login, name: data.name, banned: !!data.banned };
+          localStorage.setItem('saba_user_v2', JSON.stringify(currentUser));
+          updateHeaderUI();
+          listenUserNotifications();
+          checkCurrentUserBan();
+          closeModal('authModal');
+          showToast('С возвращением, ' + currentUser.name + '!');
+        }
+      } catch (err) {
+        showToast('Ошибка сети: ' + err.message);
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem('saba_user_v2');
+      updateHeaderUI();
+      closeModal('cabinetModal');
+      showToast('Вы вышли из аккаунта');
+    }
+
+    // Проверка входа при нажатии «+ Подать»
+    function handleCreateClick() {
+      if (!currentUser) {
+        showToast('Чтобы подать объявление, сначала войдите или зарегистрируйтесь');
+        openAuthModal('register');
+        return;
+      }
+      if (currentUser.banned) {
+        showToast('Ваш аккаунт заблокирован модератором');
+        return;
+      }
+      document.getElementById('createAdForm').reset();
+      clearSelectedPhoto();
+      openModal('createModal');
+    }
+
+    function clearSelectedPhoto() {
+      compressedPhotoBase64 = '';
+      const input = document.getElementById('adPhotoInput');
+      if (input) input.value = '';
+      const wrap = document.getElementById('adPhotoPreviewWrap');
+      if (wrap) wrap.classList.add('hidden');
+    }
+
+    // Автоматическое сжатие фото через Canvas (оптимальный вес для быстрой загрузки)
+    function previewCompressedPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSide = 720;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height && width > maxSide) {
+            height = Math.round(height * maxSide / width);
+            width = maxSide;
+          } else if (height > maxSide) {
+            width = Math.round(width * maxSide / height);
+            height = maxSide;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          compressedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.68);
+          document.getElementById('adPhotoPreview').src = compressedPhotoBase64;
+          document.getElementById('adPhotoPreviewWrap').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Публикация нового объявления (на модерацию)
+    async function submitNewAd(e) {
+      e.preventDefault();
+      if (!currentUser) {
+        openAuthModal('register');
+        return;
+      }
+      if (currentUser.banned) {
+        showToast('Ваш аккаунт заблокирован модератором');
+        return;
+      }
+      if (!compressedPhotoBase64) {
+        showToast('Выберите главное фото товара');
+        return;
+      }
+
+      const btn = document.getElementById('submitAdBtn');
+      btn.disabled = true;
+      btn.textContent = 'Отправка...';
+
+      try {
+        const rawPrice = Number(document.getElementById('adPrice').value) || 0;
+        const newAdRef = db.ref('ads').push();
+        const adData = {
+          id: newAdRef.key,
+          title: document.getElementById('adTitle').value.trim(),
+          category: document.getElementById('adCategory').value,
+          village: document.getElementById('adVillage').value,
+          price: rawPrice,
+          bargain: document.getElementById('adBargain').checked,
+          description: document.getElementById('adDescription').value.trim(),
+          photo: compressedPhotoBase64,
+          authorLogin: currentUser.login,
+          authorName: currentUser.name,
+          status: 'pending',
+          pinned: false,
+          views: 0,
+          createdAt: Date.now()
+        };
+
+        await newAdRef.set(adData);
+        closeModal('createModal');
+        showToast('Объявление отправлено на модерацию!');
+      } catch (err) {
+        showToast('Ошибка: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Отправить на модерацию';
+      }
+    }
+    // Форматирование даты и времени
+    function formatAdDate(timestamp) {
+      if (!timestamp) return '';
+      const date = new Date(timestamp);
+      const now = new Date();
+      const timeStr = date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+      const isToday = date.toDateString() === now.toDateString();
+      const yesterday = new Date(now);
+      yesterday.setDate(now.getDate() - 1);
+      const isYesterday = date.toDateString() === yesterday.toDateString();
+
+      if (isToday) return 'Сегодня, ' + timeStr;
+      if (isYesterday) return 'Вчера, ' + timeStr;
+
+      return date.toLocaleDateString('ru-RU', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }) + ', ' + timeStr;
+    }
+
+    // Форматирование цены
+    function formatPrice(price, category) {
+      if (category === 'Отдам даром') return 'Бесплатно';
+      if (!price || price <= 0) return 'Договорная';
+      return Number(price).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Прослушивание важной плашки от модератора
+    function listenGlobalNotice() {
+      if (!db) return;
+      db.ref('settings/globalNotice').on('value', (snap) => {
+        const text = snap.val();
+        const bar = document.getElementById('globalNoticeBar');
+        const textEl = document.getElementById('globalNoticeText');
+        const inputEl = document.getElementById('adminGlobalNoticeInput');
+        if (text && String(text).trim()) {
+          textEl.textContent = text;
+          bar.classList.remove('hidden');
+          if (inputEl) inputEl.value = text;
+        } else {
+          bar.classList.add('hidden');
+          if (inputEl) inputEl.value = '';
+        }
+      });
+    }
+
+    // Мгновенное восстановление кэша при открытии страницы
+    function loadAdsFromCache() {
+      try {
+        const cached = localStorage.getItem(ADS_CACHE_KEY);
+        if (cached) {
+          allAds = JSON.parse(cached) || {};
+          isInitialLoadDone = true;
+          updateHeroCounter();
+          renderAds();
+        } else {
+          renderSkeletons();
+        }
+      } catch (e) {
+        renderSkeletons();
+      }
+    }
+
+    function saveAdsToCache(adsObj) {
+      try {
+        // Сохраняем в кэш последние 40 одобренных объявлений, чтобы не переполнять память телефона
+        const approved = Object.values(adsObj)
+          .filter(a => a && a.status === 'approved')
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+          .slice(0, 40);
+        const slimMap = {};
+        approved.forEach(ad => { slimMap[ad.id] = ad; });
+        localStorage.setItem(ADS_CACHE_KEY, JSON.stringify(slimMap));
+      } catch (e) {
+        // Если память переполнена, очищаем старый кэш
+        localStorage.removeItem(ADS_CACHE_KEY);
+      }
+    }
+
+    function renderSkeletons() {
+      const grid = document.getElementById('adsGrid');
+      document.getElementById('adsCountLabel').textContent = 'Загрузка...';
+      grid.innerHTML = Array(4).fill(`
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div style="padding:11px;">
+            <div class="skeleton-line" style="width:55%;"></div>
+            <div class="skeleton-line" style="width:90%;"></div>
+            <div class="skeleton-line" style="width:70%; margin-bottom:0;"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateHeroCounter() {
+      const approvedCount = Object.values(allAds).filter(a => a && a.status === 'approved').length;
+      const heroCounter = document.getElementById('heroTotalAds');
+      if (heroCounter) heroCounter.textContent = approvedCount;
+    }
+
+    // Загрузка свежих объявлений из Firebase (в фоне поверх кэша)
+    function listenAds() {
+      if (!db) {
+        isInitialLoadDone = true;
+        renderAds();
+        return;
+      }
+      db.ref('ads').on('value', (snapshot) => {
+        allAds = snapshot.val() || {};
+        isInitialLoadDone = true;
+        saveAdsToCache(allAds);
+        updateHeroCounter();
+
+        renderAds();
+        if (isAdmin) renderAdminList();
+        if (currentUser) renderCabinetMyAds();
+      });
+    }
+
+    // Избранное (локальное сохранение)
+    function toggleFavorite(adId, event) {
+      if (event) event.stopPropagation();
+      const idx = favoriteIds.indexOf(adId);
+      if (idx === -1) {
+        favoriteIds.push(adId);
+        showToast('Добавлено в избранное');
+      } else {
+        favoriteIds.splice(idx, 1);
+        showToast('Убрано из избранного');
+      }
+      localStorage.setItem('saba_favs_v1', JSON.stringify(favoriteIds));
+      renderAds();
+      if (activeAdId === adId) updateDetailFavBtn();
+    }
+
+    function toggleFavFilter() {
+      showOnlyFavs = !showOnlyFavs;
+      const btn = document.getElementById('favFilterBtn');
+      btn.classList.toggle('active', showOnlyFavs);
+      btn.textContent = showOnlyFavs ? '❤️' : '🤍';
+      document.getElementById('feedHeading').textContent = showOnlyFavs ? 'Избранные объявления' : 'Актуальные объявления';
+      renderAds();
+    }
+
+    // Поиск и фильтры
+    function onSearchInput() {
+      const val = document.getElementById('searchInput').value;
+      document.getElementById('clearSearchBtn').classList.toggle('visible', val.length > 0);
+      renderAds();
+    }
+
+    function clearSearchInput() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.remove('visible');
+      renderAds();
+    }
+
+    function selectCategory(btn) {
+      document.querySelectorAll('.cat-chip').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      selectedCategory = btn.getAttribute('data-cat');
+      renderAds();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.remove('visible');
+      document.getElementById('villageFilter').value = 'all';
+      document.getElementById('sortFilter').value = 'newest';
+      selectedCategory = 'all';
+      showOnlyFavs = false;
+      const favBtn = document.getElementById('favFilterBtn');
+      favBtn.classList.remove('active');
+      favBtn.textContent = '🤍';
+      document.getElementById('feedHeading').textContent = 'Актуальные объявления';
+      document.querySelectorAll('.cat-chip').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-cat') === 'all');
+      });
+      renderAds();
+    }
+    // Отрисовка ленты объявлений (закрепленные ТОП всегда сверху)
+    function renderAds() {
+      if (!isInitialLoadDone) {
+        renderSkeletons();
+        return;
+      }
+
+      const grid = document.getElementById('adsGrid');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const village = document.getElementById('villageFilter').value;
+      const sortBy = document.getElementById('sortFilter').value;
+
+      let list = Object.values(allAds)
+        .filter(ad => ad && ad.status === 'approved')
+        .filter(ad => !showOnlyFavs || favoriteIds.includes(ad.id))
+        .filter(ad => selectedCategory === 'all' || ad.category === selectedCategory)
+        .filter(ad => village === 'all' || ad.village === village)
+        .filter(ad => {
+          if (!query) return true;
+          return (ad.title && ad.title.toLowerCase().includes(query)) ||
+                 (ad.description && ad.description.toLowerCase().includes(query));
+        });
+
+      list.sort((a, b) => {
+        if (Boolean(b.pinned) !== Boolean(a.pinned)) {
+          return b.pinned ? 1 : -1;
+        }
+        if (sortBy === 'cheap') {
+          return (Number(a.price) || 999999999) - (Number(b.price) || 999999999);
+        }
+        if (sortBy === 'expensive') {
+          return (Number(b.price) || 0) - (Number(a.price) || 0);
+        }
+        if (sortBy === 'popular') {
+          return (Number(b.views) || 0) - (Number(a.views) || 0);
+        }
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      document.getElementById('adsCountLabel').textContent = 'Найдено: ' + list.length;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <p>${showOnlyFavs ? 'В избранном пока пусто. Нажмите на сердечко на карточке товара.' : 'По вашему запросу пока нет объявлений.'}</p>
+            <button class="btn btn-primary" onclick="handleCreateClick()">Разместить объявление</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(ad => {
+        const isFav = favoriteIds.includes(ad.id);
+        return `
+          <article class="ad-card ${ad.pinned ? 'pinned-top' : ''}" onclick="openAdDetail('${ad.id}')">
+            <div class="ad-img-wrap">
+              <img src="${ad.photo}" alt="${escapeHtml(ad.title)}" loading="lazy">
+              <span class="ad-cat-badge">${escapeHtml(ad.category)}</span>
+              <button type="button" class="fav-card-btn" onclick="toggleFavorite('${ad.id}', event)">${isFav ? '❤️' : '🤍'}</button>
+              ${ad.pinned ? '<span class="ad-top-badge">⭐ ТОП</span>' : ''}
+              ${ad.bargain ? '<span class="ad-bargain-badge">Торг</span>' : ''}
+            </div>
+            <div class="ad-body">
+              <div class="ad-price">${formatPrice(ad.price, ad.category)}</div>
+              <div class="ad-title">${escapeHtml(ad.title)}</div>
+              <div class="ad-meta">
+                <div class="ad-meta-row">
+                  <span>📍 ${escapeHtml(ad.village)}</span>
+                  <span>👁 ${ad.views || 0}</span>
+                </div>
+                <span>🕒 ${formatAdDate(ad.createdAt)}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Открытие карточки объявления + счетчик просмотров
+    function openAdDetail(adId) {
+      const ad = allAds[adId];
+      if (!ad) return;
+      activeAdId = adId;
+
+      if (db) {
+        db.ref('ads/' + adId + '/views').transaction(v => (v || 0) + 1);
+      }
+
+      document.getElementById('detailCategoryTitle').textContent = ad.category;
+      document.getElementById('detailImg').src = ad.photo;
+      document.getElementById('detailPrice').textContent = formatPrice(ad.price, ad.category);
+      document.getElementById('detailBargainTag').classList.toggle('hidden', !ad.bargain);
+      document.getElementById('detailTitle').textContent = ad.title;
+      document.getElementById('detailMeta').textContent = `📍 ${ad.village} • ${formatAdDate(ad.createdAt)} • 👁 ${(ad.views || 0) + 1}`;
+      document.getElementById('detailDesc').textContent = ad.description;
+      document.getElementById('detailSellerName').textContent = ad.authorName;
+
+      updateDetailFavBtn();
+
+      const interestBtn = document.getElementById('interestBtn');
+      if (currentUser && currentUser.login === ad.authorLogin) {
+        interestBtn.classList.add('hidden');
+      } else {
+        interestBtn.classList.remove('hidden');
+      }
+
+      loadChatForAd(adId);
+      openModal('detailModal');
+    }
+
+    function updateDetailFavBtn() {
+      const btn = document.getElementById('detailFavBtn');
+      if (!btn || !activeAdId) return;
+      const isFav = favoriteIds.includes(activeAdId);
+      btn.textContent = isFav ? '❤️ В избранном' : '🤍 В избранное';
+    }
+
+    function toggleDetailFav() {
+      if (activeAdId) toggleFavorite(activeAdId);
+    }
+
+    // Отметка «Интересует» с уведомлением продавцу
+    async function markInterest() {
+      if (!currentUser) {
+        showToast('Войдите или зарегистрируйтесь, чтобы отметить интерес');
+        openAuthModal('register');
+        return;
+      }
+      if (currentUser.banned) {
+        showToast('Ваш аккаунт заблокирован');
+        return;
+      }
+      const ad = allAds[activeAdId];
+      if (!ad || ad.authorLogin === currentUser.login) return;
+
+      try {
+        const interestKey = currentUser.login + '_' + activeAdId;
+        const checkRef = db.ref('interests/' + interestKey);
+        const snap = await checkRef.once('value');
+        if (snap.exists()) {
+          showToast('Вы уже отправили отклик продавцу');
+          return;
+        }
+
+        await checkRef.set(true);
+        await pushNotification(ad.authorLogin, {
+          adId: ad.id,
+          text: `❤️ ${currentUser.name} заинтересовался вашим товаром «${ad.title}»`,
+          createdAt: Date.now(),
+          read: false
+        });
+
+        showToast('Продавец получил уведомление!');
+      } catch (err) {
+        showToast('Ошибка сети, попробуйте снова');
+      }
+    }
+
+    // Чат по товару
+    function loadChatForAd(adId) {
+      const box = document.getElementById('chatMessagesBox');
+      if (!db) return;
+      db.ref('chats/' + adId).off();
+      db.ref('chats/' + adId).on('value', (snap) => {
+        const msgs = snap.val();
+        if (!msgs) {
+          box.innerHTML = '<div style="font-size:12px; color:var(--text-muted); text-align:center;">Сообщений пока нет. Напишите продавцу первым!</div>';
+          return;
+        }
+        const list = Object.values(msgs).sort((a, b) => a.createdAt - b.createdAt);
+        box.innerHTML = list.map(m => {
+          const isMine = currentUser && m.senderLogin === currentUser.login;
+          return `
+            <div class="chat-msg ${isMine ? 'out' : 'in'}">
+              <small>${escapeHtml(m.senderName)} • ${formatAdDate(m.createdAt)}</small>
+              <div>${escapeHtml(m.text)}</div>
+            </div>
+          `;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    async function sendChatMessage(e) {
+      e.preventDefault();
+      if (!currentUser) {
+        showToast('Для переписки с автором нужно войти или зарегистрироваться');
+        openAuthModal('register');
+        return;
+      }
+      if (currentUser.banned) {
+        showToast('Ваш аккаунт заблокирован модератором');
+        return;
+      }
+      const ad = allAds[activeAdId];
+      if (!ad) return;
+
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      try {
+        await db.ref('chats/' + activeAdId).push({
+          senderLogin: currentUser.login,
+          senderName: currentUser.name,
+          text: text,
+          createdAt: Date.now()
+        });
+
+        if (ad.authorLogin !== currentUser.login) {
+          await pushNotification(ad.authorLogin, {
+            adId: ad.id,
+            text: `💬 Новое сообщение от ${currentUser.name} по товару «${ad.title}»: «${text.slice(0, 40)}»`,
+            createdAt: Date.now(),
+            read: false
+          });
+        }
+      } catch (err) {
+        showToast('Не удалось отправить сообщение');
+      }
+    }
+
+    async function pushNotification(targetLogin, payload) {
+      if (!targetLogin || !db) return;
+      await db.ref('notifications/' + targetLogin).push(payload);
+    }
+    // Прослушивание уведомлений пользователя
+    function listenUserNotifications() {
+      if (!currentUser || !db) return;
+      const badge = document.getElementById('headerNotifBadge');
+      db.ref('notifications/' + currentUser.login).off();
+      db.ref('notifications/' + currentUser.login).on('value', (snap) => {
+        const val = snap.val() || {};
+        userNotifications = Object.entries(val)
+          .map(([key, item]) => ({ key, ...item }))
+          .sort((a, b) => b.createdAt - a.createdAt);
+
+        const unreadCount = userNotifications.filter(n => !n.read).length;
+        document.getElementById('cabNotifCount').textContent = unreadCount;
+        if (unreadCount > 0) {
+          badge.textContent = unreadCount;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+        renderCabinetNotifications();
+      });
+    }
+
+    // Личный кабинет
+    function openCabinetModal() {
+      if (!currentUser) return;
+      document.getElementById('cabinetUserName').textContent = currentUser.name;
+      document.getElementById('cabinetUserLogin').textContent = '@' + currentUser.login;
+      renderCabinetNotifications();
+      renderCabinetMyAds();
+      switchCabinetTab('notif');
+      openModal('cabinetModal');
+    }
+
+    function switchCabinetTab(tab) {
+      const isNotif = tab === 'notif';
+      document.getElementById('cabTabNotif').classList.toggle('active', isNotif);
+      document.getElementById('cabTabMyAds').classList.toggle('active', !isNotif);
+      document.getElementById('cabNotifSection').classList.toggle('hidden', !isNotif);
+      document.getElementById('cabMyAdsSection').classList.toggle('hidden', isNotif);
+    }
+
+    function renderCabinetNotifications() {
+      const box = document.getElementById('cabNotifSection');
+      if (!box) return;
+      if (userNotifications.length === 0) {
+        box.innerHTML = '<div style="font-size:13px; color:var(--text-muted); text-align:center; padding:18px;">Уведомлений пока нет.</div>';
+        return;
+      }
+      box.innerHTML = userNotifications.map(n => `
+        <div class="list-card ${n.read ? '' : 'unread'}" style="cursor:pointer;" onclick="openNotifAd('${n.key}', '${n.adId || ''}')">
+          <div style="font-size:13px; font-weight:${n.read ? '400' : '600'};">${escapeHtml(n.text)}</div>
+          <div style="font-size:11px; color:var(--text-muted);">${formatAdDate(n.createdAt)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderCabinetMyAds() {
+      const box = document.getElementById('cabMyAdsSection');
+      if (!box || !currentUser) return;
+      const myAds = Object.values(allAds)
+        .filter(ad => ad && ad.authorLogin === currentUser.login)
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      document.getElementById('cabMyAdsCount').textContent = myAds.length;
+
+      if (myAds.length === 0) {
+        box.innerHTML = '<div style="font-size:13px; color:var(--text-muted); text-align:center; padding:18px;">У вас пока нет размещенных объявлений.</div>';
+        return;
+      }
+
+      box.innerHTML = myAds.map(ad => `
+        <div class="list-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <div style="font-weight:700; font-size:13.5px;">${escapeHtml(ad.title)}</div>
+              <div style="font-size:12px; color:var(--primary-hover); font-weight:700;">${formatPrice(ad.price, ad.category)}</div>
+            </div>
+            <span class="status-pill ${ad.status === 'approved' ? 'status-approved' : 'status-pending'}">
+              ${ad.status === 'approved' ? 'Опубликовано' : 'На модерации'}
+            </span>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button class="btn btn-secondary btn-sm" onclick="closeModal('cabinetModal'); openAdDetail('${ad.id}')">Открыть</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteOwnAd('${ad.id}')">Снять / Продано</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function deleteOwnAd(adId) {
+      if (!confirm('Снять объявление с публикации и удалить?')) return;
+      try {
+        await db.ref('ads/' + adId).remove();
+        await db.ref('chats/' + adId).remove();
+        showToast('Объявление снято с публикации');
+      } catch (err) {
+        showToast('Ошибка при удалении');
+      }
+    }
+
+    async function openNotifAd(notifKey, adId) {
+      if (currentUser && notifKey && db) {
+        await db.ref(`notifications/${currentUser.login}/${notifKey}/read`).set(true);
+      }
+      if (adId && allAds[adId]) {
+        closeModal('cabinetModal');
+        openAdDetail(adId);
+      }
+    }
+
+    // === РАСШИРЕННАЯ ПАНЕЛЬ МОДЕРАТОРА (*) ===
+    function openAdminLoginModal() {
+      if (isAdmin) {
+        openAdminPanel();
+        return;
+      }
+      document.getElementById('adminPasswordInput').value = '';
+      openModal('adminLoginModal');
+    }
+
+    async function submitAdminLogin(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById('adminPasswordInput').value.trim();
+      try {
+        const snap = await db.ref('secrets/adminPass').once('value');
+        const dbPass = snap.exists() ? String(snap.val()) : 'saba2026';
+        if (inputPass === dbPass) {
+          isAdmin = true;
+          closeModal('adminLoginModal');
+          showToast('Режим модератора активирован');
+          listenAllUsersForAdmin();
+          openAdminPanel();
+        } else {
+          showToast('Неверный пароль');
+        }
+      } catch (err) {
+        if (inputPass === 'saba2026') {
+          isAdmin = true;
+          closeModal('adminLoginModal');
+          listenAllUsersForAdmin();
+          openAdminPanel();
+        } else {
+          showToast('Ошибка проверки пароля');
+        }
+      }
+    }
+
+    function listenAllUsersForAdmin() {
+      if (!db || !isAdmin) return;
+      db.ref('users').on('value', (snap) => {
+        allUsers = snap.val() || {};
+        document.getElementById('usersCountSpan').textContent = Object.keys(allUsers).length;
+        if (adminTab === 'users') renderAdminList();
+      });
+    }
+
+    function openAdminPanel() {
+      switchAdminTab('pending');
+      openModal('adminPanelModal');
+    }
+
+    function switchAdminTab(tab) {
+      adminTab = tab;
+      ['pending', 'approved', 'users', 'settings'].forEach(t => {
+        const btn = document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (btn) btn.classList.toggle('active', t === tab);
+      });
+
+      const listEl = document.getElementById('adminAdsList');
+      const settingsEl = document.getElementById('adminSettingsSection');
+
+      if (tab === 'settings') {
+        listEl.classList.add('hidden');
+        settingsEl.classList.remove('hidden');
+      } else {
+        settingsEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+        renderAdminList();
+      }
+    }
+    function renderAdminList() {
+      const container = document.getElementById('adminAdsList');
+      const allList = Object.values(allAds).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      document.getElementById('pendingCountSpan').textContent = allList.filter(a => a && a.status === 'pending').length;
+      document.getElementById('approvedCountSpan').textContent = allList.filter(a => a && a.status === 'approved').length;
+
+      // Вкладка управления пользователями
+      if (adminTab === 'users') {
+        const usersList = Object.values(allUsers).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (usersList.length === 0) {
+          container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:13px; padding:20px;">Пользователей пока нет</div>';
+          return;
+        }
+        container.innerHTML = usersList.map(u => `
+          <div class="list-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <div style="font-weight:700; font-size:14px;">${escapeHtml(u.name)} <span style="color:var(--text-muted); font-weight:500;">(@${escapeHtml(u.login)})</span></div>
+                <div style="font-size:11px; color:var(--text-muted);">Регистрация: ${formatAdDate(u.createdAt)}</div>
+              </div>
+              <span class="status-pill ${u.banned ? 'status-banned' : 'status-approved'}">${u.banned ? 'Заблокирован' : 'Активен'}</span>
+            </div>
+            <div class="admin-actions-wrap">
+              <button class="btn ${u.banned ? 'btn-soft' : 'btn-danger'} btn-sm" onclick="toggleUserBan('${u.login}', ${!u.banned})">
+                ${u.banned ? '🔓 Разблокировать' : '🚫 Заблокировать'}
+              </button>
+            </div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      // Вкладки объявлений (На проверке / Активные)
+      const filtered = allList.filter(a => a && a.status === adminTab);
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:13px; padding:20px;">Список пуст</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(ad => `
+        <div class="list-card">
+          <div class="admin-card-top">
+            <img src="${ad.photo}" loading="lazy" alt="">
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:14px;">${ad.pinned ? '⭐ ' : ''}${escapeHtml(ad.title)}</div>
+              <div style="font-size:12px; color:var(--primary-hover); font-weight:700;">${formatPrice(ad.price, ad.category)}</div>
+              <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(ad.category)} • ${escapeHtml(ad.village)} • @${escapeHtml(ad.authorLogin)}</div>
+            </div>
+          </div>
+          <div style="font-size:12px; color:#334155;">${escapeHtml(ad.description)}</div>
+          <div class="admin-actions-wrap">
+            ${ad.status === 'pending' ? `<button class="btn btn-primary btn-sm" onclick="approveAd('${ad.id}')">✅ Одобрить</button>` : ''}
+            ${ad.status === 'pending' ? `<button class="btn btn-danger btn-sm" onclick="rejectAdWithReason('${ad.id}')">❌ Отклонить</button>` : ''}
+            ${ad.status === 'approved' ? `<button class="btn btn-gold btn-sm" onclick="togglePinAd('${ad.id}', ${!ad.pinned})">${ad.pinned ? 'Снять ТОП' : '⭐ В ТОП'}</button>` : ''}
+            <button class="btn btn-secondary btn-sm" onclick="openAdminEditModal('${ad.id}')">✏️ Изменить</button>
+            <button class="btn btn-danger-solid btn-sm" onclick="adminDeleteAd('${ad.id}')">🗑 Удалить</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function approveAd(adId) {
+      const ad = allAds[adId];
+      try {
+        await db.ref('ads/' + adId + '/status').set('approved');
+        if (ad && ad.authorLogin) {
+          await pushNotification(ad.authorLogin, {
+            adId: adId,
+            text: `✅ Ваше объявление «${ad.title}» прошло проверку и опубликовано!`,
+            createdAt: Date.now(),
+            read: false
+          });
+        }
+        showToast('Объявление опубликовано!');
+      } catch (err) {
+        showToast('Ошибка сети: не удалось одобрить');
+      }
+    }
+
+    async function rejectAdWithReason(adId) {
+      const ad = allAds[adId];
+      const reason = prompt('Укажите причину отклонения (автор получит уведомление):', 'Некорректное описание или фото');
+      if (reason === null) return;
+      try {
+        if (ad && ad.authorLogin) {
+          await pushNotification(ad.authorLogin, {
+            adId: '',
+            text: `❌ Объявление «${ad.title}» отклонено модератором. Причина: ${reason || 'Нарушение правил'}`,
+            createdAt: Date.now(),
+            read: false
+          });
+        }
+        await db.ref('ads/' + adId).remove();
+        showToast('Объявление отклонено, автор уведомлен');
+      } catch (err) {
+        showToast('Ошибка сети при отклонении');
+      }
+    }
+
+    async function togglePinAd(adId, newState) {
+      try {
+        await db.ref('ads/' + adId + '/pinned').set(newState);
+        showToast(newState ? 'Закреплено в ТОП!' : 'Снято из ТОП');
+      } catch (err) {
+        showToast('Ошибка сети');
+      }
+    }
+
+    function openAdminEditModal(adId) {
+      const ad = allAds[adId];
+      if (!ad) return;
+      document.getElementById('editAdId').value = ad.id;
+      document.getElementById('editAdTitle').value = ad.title;
+      document.getElementById('editAdCategory').value = ad.category;
+      document.getElementById('editAdPrice').value = ad.price || 0;
+      document.getElementById('editAdDesc').value = ad.description;
+      openModal('adminEditModal');
+    }
+
+    async function saveAdminAdEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editAdId').value;
+      if (!id) return;
+      try {
+        await db.ref('ads/' + id).update({
+          title: document.getElementById('editAdTitle').value.trim(),
+          category: document.getElementById('editAdCategory').value,
+          price: Number(document.getElementById('editAdPrice').value) || 0,
+          description: document.getElementById('editAdDesc').value.trim()
+        });
+        closeModal('adminEditModal');
+        showToast('Изменения сохранены');
+      } catch (err) {
+        showToast('Ошибка сохранения');
+      }
+    }
+
+    async function toggleUserBan(login, banState) {
+      try {
+        await db.ref('users/' + login + '/banned').set(banState);
+        showToast(banState ? `Пользователь @${login} заблокирован` : `Пользователь @${login} разблокирован`);
+      } catch (err) {
+        showToast('Ошибка сети');
+      }
+    }
+
+    async function saveGlobalNotice() {
+      try {
+        const text = document.getElementById('adminGlobalNoticeInput').value.trim();
+        await db.ref('settings/globalNotice').set(text);
+        showToast('Информационная плашка обновлена');
+      } catch (err) {
+        showToast('Ошибка сохранения');
+      }
+    }
+
+    async function clearGlobalNotice() {
+      try {
+        await db.ref('settings/globalNotice').remove();
+        showToast('Информационная плашка убрана');
+      } catch (err) {
+        showToast('Ошибка очистки');
+      }
+    }
+
+    async function adminDeleteAd(adId) {
+      if (!confirm('Удалить это объявление навсегда?')) return;
+      try {
+        await db.ref('ads/' + adId).remove();
+        await db.ref('chats/' + adId).remove();
+        showToast('Объявление удалено');
+      } catch (err) {
+        showToast('Ошибка при удалении');
+      }
+    }
+
+    // === СТАРТ ПРИЛОЖЕНИЯ (Сначала мгновенный кэш, затем фоновое обновление) ===
+    loadAdsFromCache();
+    initUserSession();
+    listenGlobalNotice();
+    listenAds();
+  </script>
+</body>
+</html>
+
